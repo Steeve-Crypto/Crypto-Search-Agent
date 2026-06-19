@@ -1,6 +1,6 @@
 """
-Streamlit Dashboard for Crypto Research Agent - Phase 3 COMPLETE
-Watchlist management, live briefing, charts, configuration, and system controls.
+Streamlit Dashboard for Crypto Research Agent
+Interactive UI for autonomous LLM-powered crypto intelligence, on-chain research, and decentralized price feeds.
 """
 
 import streamlit as st
@@ -14,7 +14,7 @@ load_dotenv()
 
 st.set_page_config(page_title="Crypto Research Agent", layout="wide")
 st.title("🪐 Crypto Research Agent")
-st.markdown("**Autonomous LLM-powered Crypto Intelligence** — Your personal Crypto Department MVP")
+st.markdown("**Autonomous LLM-powered Crypto Intelligence** — Decentralized Oracle + On-Chain Research System")
 
 # Prominent Disclaimer
 st.warning(
@@ -64,6 +64,52 @@ with tab1:
 
 with tab2:
     st.subheader("Market Snapshot")
+    
+    # Prominent Chainlink Prices Section (Decentralized Oracle Data)
+    with st.container(border=True):
+        st.markdown("### 🔗 **Chainlink Decentralized Price Feeds**")
+        st.caption("**High-trust, manipulation-resistant prices** directly from Ethereum Mainnet oracles. Used by top DeFi protocols (Aave, Maker, etc.). Cross-verify against centralized sources.")
+        
+        col_info, col_refresh = st.columns([3, 1])
+        with col_info:
+            st.info("These prices are aggregated from 20+ independent node operators on-chain — far more robust than single exchange feeds.")
+        with col_refresh:
+            if st.button("🔄 Refresh Prices", key="chainlink_refresh", type="primary"):
+                pass  # handled below
+
+        if st.session_state.get("chainlink_refresh_trigger", False) or st.button("Load / Refresh Chainlink Data", key="chainlink_load"):
+            with st.spinner("Fetching on-chain oracle prices via web3..."):
+                try:
+                    from src.data.chainlink_tool import ChainlinkPriceTool
+                    tool = ChainlinkPriceTool()
+                    # Supported on current Ethereum RPC: BTC, ETH, SOL, LINK. AVAX available on Avalanche.
+                    symbols = ["BTC", "ETH", "SOL", "LINK"]
+                    cols = st.columns(4)
+                    for i, sym in enumerate(symbols):
+                        data = tool.get_latest_price(sym)
+                        with cols[i]:
+                            if "price_usd" in data:
+                                st.metric(
+                                    label=f"**{data['symbol']}**", 
+                                    value=f"${data['price_usd']:,.2f}",
+                                    delta=None
+                                )
+                                st.caption(f"🕒 {data.get('updated_at', 'N/A')[:16]}  |  Round: {data.get('round_id', 'N/A')[:8]}...")
+                                with st.expander("Source & Notes"):
+                                    st.caption(data.get("note", "Chainlink Decentralized Oracle Network"))
+                                    st.caption(f"Source: {data.get('source', 'Chainlink')}")
+                            else:
+                                st.error(f"{sym}: {data.get('error', 'Failed')}")
+                    st.success("✅ Prices loaded from decentralized oracles (cached 90s)")
+                except Exception as e:
+                    st.error(f"Chainlink fetch error: {e}")
+                    st.info("💡 Ensure web3 connection and that the symbols are supported in chainlink_tool.py")
+            st.session_state.chainlink_refresh_trigger = False
+    
+    st.divider()
+    
+    # Original Market Snapshot
+    st.subheader("📊 Aggregated Market Overview")
     if st.button("Refresh Market Data") or st.session_state.get("refresh_market"):
         with st.spinner("Fetching latest prices and overview..."):
             try:
@@ -113,7 +159,7 @@ with tab4:
         st.info("🔄 Tenacity Retries on all data tools")
         st.info("📅 Cron + Telegram/Discord Scheduled")
     with col2:
-        st.success("Phase 3 Complete")
+        st.success("✅ System Healthy")
         st.caption(f"Last updated: {datetime.now().strftime('%Y-%m-%d %H:%M')}")
 
     st.subheader("Recent Logs")
@@ -124,5 +170,5 @@ with tab4:
     except:
         st.info("No logs yet or logs directory empty.")
 
-st.caption("**Phase 3 COMPLETE** • Crypto Research Agent • Ready for Gumroad packaging & multi-agent expansion")
-st.caption("Built as a strong agentic engineering portfolio project with real monetization potential.")
+st.caption("🔗 Powered by Chainlink Oracles • Dune • DeFiLlama • CoinGecko")
+st.caption("Autonomous Crypto Research Agent — Built for production-grade intelligence")

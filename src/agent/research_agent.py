@@ -8,7 +8,8 @@ from langchain_ollama import ChatOllama
 from dotenv import load_dotenv
 from src.tools.market_tools import (
     get_current_market_data, get_price_history, get_exchange_ticker,
-    get_onchain_whale_activity, get_defillama_yields, get_defillama_tvl_summary
+    get_onchain_whale_activity, get_defillama_yields, get_defillama_tvl_summary,
+    get_chainlink_price
 )
 from src.utils.logger import logger
 import traceback
@@ -30,6 +31,7 @@ tools = [
     get_onchain_whale_activity,
     get_defillama_yields,
     get_defillama_tvl_summary,
+    get_chainlink_price,          # New: Decentralized on-chain oracle prices
 ]
 
 research_agent = Agent(
@@ -52,7 +54,7 @@ def run_research_briefing(assets: str = "BTC,ETH,SOL", include_onchain: bool = T
             description=f"""
             Generate a professional daily crypto briefing for assets: {assets}.
             
-            1. Fetch current market data (prices, changes, volumes)
+            1. Fetch current market data (prices, changes, volumes) — prefer Chainlink oracle for high-trust prices when possible, then cross-reference with CoinGecko/exchange data
             2. Check on-chain signals via Dune (whales, stablecoin flows if available)
             3. Include relevant DeFi yield and TVL insights from DeFiLlama
             4. Provide balanced, objective analysis: key risks, opportunities, and neutral summary

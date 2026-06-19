@@ -6,6 +6,7 @@ Run: python src/data/test_data_fetchers.py
 from market_data import get_market_overview, get_historical_prices, get_ccxt_ticker
 from dune_tool import DuneOnChainTool
 from defillama_tool import DefiLlamaTool
+from chainlink_tool import ChainlinkPriceTool
 import os
 
 print("=" * 60)
@@ -39,7 +40,12 @@ print(f"   DeFiLlama protocols: {len(protos)}")
 yields = defi.get_yields()
 print(f"   DeFiLlama yield pools: {len(yields)}")
 
+print("\n[5/5] Testing Chainlink Oracle...")
+chainlink = ChainlinkPriceTool()
+eth_price = chainlink.get_latest_price("ETH/USD")
+print(f"   ETH/USD Chainlink: ${eth_price.get('price', 'N/A')} (updated: {eth_price.get('updated_at', 'N/A')})")
+
 print("\n" + "=" * 60)
-print("✅ Phase 1 Data Layer Test Complete!")
+print("✅ Phase 1 Data Layer Test Complete! (Including Chainlink)")
 print("   Next: Wire into tools/ and build basic agent loop.")
 print("=" * 60)

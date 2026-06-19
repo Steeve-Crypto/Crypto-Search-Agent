@@ -7,6 +7,7 @@ from typing import List, Dict, Any, Optional
 from src.data.market_data import get_market_overview, get_historical_prices, get_ccxt_ticker
 from src.data.dune_tool import DuneOnChainTool
 from src.data.defillama_tool import DefiLlamaTool
+from src.data.chainlink_tool import ChainlinkPriceTool
 import json
 
 dune_tool = DuneOnChainTool()
@@ -81,3 +82,15 @@ def get_fear_and_greed_index() -> str:
         return "Fear & Greed data unavailable."
     except Exception as e:
         return f"Fear & Greed fetch error: {str(e)}"
+
+
+# Chainlink decentralized oracle tool (new in v1.5)
+chainlink_tool = ChainlinkPriceTool()
+
+def get_chainlink_price(symbol: str = "ETH") -> str:
+    """
+    Get trusted, decentralized price from Chainlink Price Feeds (on-chain oracle).
+    Excellent for cross-verification against CoinGecko / exchange data.
+    """
+    data = chainlink_tool.get_latest_price(symbol)
+    return json.dumps(data, default=str, indent=2)
