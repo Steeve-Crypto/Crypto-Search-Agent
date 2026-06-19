@@ -1,0 +1,20 @@
+# Crypto Research Agent - Phase 1 Requirements (Free / Open Source only)
+python-dotenv>=1.0.0
+requests>=2.31.0
+pandas>=2.0.0
+pycoingecko>=3.1.0
+ccxt>=4.2.0
+dune-client>=1.7.0
+streamlit>=1.35.0
+crewai>=0.80.0
+langchain-ollama>=0.1.0
+# For future multi-agent / LangGraph expansion (optional now)
+# langgraph>=0.2.0
+# For notifications (optional)
+python-telegram-bot>=21.0
+discord.py>=2.4.0
+tenacity>=8.5.0
+# schedule>=1.2.2  # Uncomment if you want in-process Python scheduling instead of/in addition to cron
+# Dev / testing
+pytest>=8.0.0
+black>=24.0.0
