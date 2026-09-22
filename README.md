@@ -65,6 +65,18 @@ This system turns hours of fragmented research into a 5–10 minute daily ritual
 - **Decentralized Oracle Integration**: Chainlink Price Feeds (BTC, ETH, SOL, LINK) for trusted, on-chain verifiable prices.
 - **Strong Safety**: Prominent disclaimers in UI and every generated report. Never touches private keys or real funds.
 
+## Phase 1 Price Alerts (FIRO / XLM / ZEC)
+
+Get Telegram pings on % moves — **no Ollama required**.
+
+```bash
+cp .env.example .env   # set TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+python run_price_alerts.py          # continuous loop
+python run_price_alerts.py --once   # cron-friendly single poll
+```
+
+Full setup: see [PHASE1_ALERTS.md](PHASE1_ALERTS.md).
+
 ## Quick Start
 
 ### 1. Prerequisites
@@ -128,14 +140,18 @@ crypto_research_agent/
 │   ├── agent/         # CrewAI Research Agent + prompts
 │   ├── triggers/      # Telegram + Discord bots
 │   ├── scheduler/     # Headless daily briefing runner for cron
+│   ├── alerts/        # HTTP price alerts (Kraken/CoinGecko → Telegram)
 │   ├── utils/         # Logger and shared utilities
 │   └── ui/            # Streamlit dashboard
-├── config/
+├── tests/
+├── data/              # Runtime alert state (gitignored)
 ├── logs/
 ├── .env.example
 ├── requirements.txt
 ├── run_briefing.py
+├── run_price_alerts.py
 ├── setup_cron.sh
+├── PHASE1_ALERTS.md
 ├── PRODUCT_GUIDE.md
 └── README.md
 ```
